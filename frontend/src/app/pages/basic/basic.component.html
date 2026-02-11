@@ -1,0 +1,41 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Minu profiil</p>
+      <h1>Isiklik vaade</h1>
+      <p class="muted">Saad muuta ainult kommentaari.</p>
+    </div>
+  </div>
+
+  <mat-card class="card" *ngIf="!loading && employee">
+    <div class="profile-grid">
+      <div>
+        <h2>{{ employee.firstName }} {{ employee.lastName }}</h2>
+        <p class="muted">{{ employee.email }}</p>
+        <p class="chip">{{ employee.role === 'ADMIN' ? 'Admin' : 'Basic' }}</p>
+      </div>
+
+      <form [formGroup]="form" class="comment-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Kommentaar</mat-label>
+          <textarea matInput formControlName="comment" rows="4"></textarea>
+        </mat-form-field>
+        <button mat-flat-button color="primary" (click)="save()" [disabled]="saving">
+          <span *ngIf="!saving">Salvesta</span>
+          <mat-progress-spinner
+            *ngIf="saving"
+            diameter="20"
+            mode="indeterminate"
+          ></mat-progress-spinner>
+        </button>
+      </form>
+    </div>
+  </mat-card>
+
+  <div class="state" *ngIf="loading">
+    <mat-progress-spinner diameter="32" mode="indeterminate"></mat-progress-spinner>
+    <span>Laen profiili...</span>
+  </div>
+
+  <div class="state" *ngIf="!loading && error">{{ error }}</div>
+</section>

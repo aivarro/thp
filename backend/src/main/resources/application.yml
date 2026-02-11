@@ -1,0 +1,27 @@
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/thp}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  email:
+    domain: ${EMAIL_DOMAIN:corp.ee}
+  jwt:
+    secret: ${JWT_SECRET:replace-with-long-secret-for-dev-only}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  cors:
+    allowed-origins:
+      - "http://localhost:4200"

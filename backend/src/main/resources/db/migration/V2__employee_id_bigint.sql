@@ -1,0 +1,4 @@
+ALTER TABLE employees
+    ALTER COLUMN id TYPE BIGINT;
+
+ALTER SEQUENCE employees_id_seq AS BIGINT;

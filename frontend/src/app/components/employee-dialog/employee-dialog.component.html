@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Muuda tootajat' : 'Lisa tootaja' }}</h2>
+
+<form mat-dialog-content [formGroup]="form" class="dialog-form">
+  <mat-form-field appearance="outline">
+    <mat-label>Eesnimi</mat-label>
+    <input matInput formControlName="firstName" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Perenimi</mat-label>
+    <input matInput formControlName="lastName" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Kommentaar</mat-label>
+    <textarea matInput formControlName="comment" rows="3"></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Roll</mat-label>
+    <mat-select formControlName="role">
+      <mat-option *ngFor="let role of roles" [value]="role">
+        {{ role === 'ADMIN' ? 'Admin' : 'Basic' }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" *ngIf="!isEdit">
+    <mat-label>Ajutine parool</mat-label>
+    <input matInput formControlName="password" type="password" />
+  </mat-form-field>
+</form>
+
+<div mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="close()">Katkesta</button>
+  <button mat-flat-button color="primary" type="button" (click)="submit()">
+    Salvesta
+  </button>
+</div>

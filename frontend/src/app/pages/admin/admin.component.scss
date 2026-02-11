@@ -1,0 +1,71 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.65rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.2rem;
+  color: #0f172a;
+}
+
+.muted {
+  margin: 0;
+  color: #475569;
+}
+
+.card {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.card-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.employee-table {
+  width: 100%;
+}
+
+.name-block {
+  display: grid;
+}
+
+.name-block small {
+  color: #94a3b8;
+}
+
+.state {
+  padding: 1rem 0;
+  color: #475569;
+}
+
+@media (max-width: 720px) {
+  .card-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

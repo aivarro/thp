@@ -1,0 +1,33 @@
+<mat-toolbar class="shell-toolbar">
+  <div class="brand">
+    <span class="brand-mark">THP</span>
+    <span class="brand-title">Tootajate Haldusportaal</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="authState$ | async as authState">
+    <nav class="nav-links">
+      <a
+        mat-button
+        routerLink="/admin"
+        routerLinkActive="active"
+        *ngIf="authState.role === 'ADMIN'"
+      >Admin</a>
+      <a mat-button routerLink="/me" routerLinkActive="active">Minu profiil</a>
+    </nav>
+
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      {{ authState.firstName }} {{ authState.lastName }}
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item disabled>{{ authState.email }}</button>
+      <button mat-menu-item (click)="logout()">Logi valja</button>
+    </mat-menu>
+  </ng-container>
+</mat-toolbar>
+
+<div class="shell-body">
+  <router-outlet></router-outlet>
+</div>

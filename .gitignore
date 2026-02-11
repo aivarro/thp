@@ -1,0 +1,61 @@
+# Backend (Java/Maven)
+backend/target/
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/*.prefs
+backend/.idea/
+backend/out/
+backend/*.iml
+backend/*.swp
+backend/*.swo
+backend/*~
+
+# Frontend (Node/Angular)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.idea/
+frontend/out/
+frontend/*.iml
+frontend/.vscode/
+frontend/.DS_Store
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Environment & Configuration
+.env
+.env.local
+.env.*.local
+
+# Build Artifacts
+dist/
+build/
+*.jar
+*.war
+
+# Caches
+.gradle
+.npm
+npm-debug.log
+yarn-error.log
+*.log
+
+# Docker (if building images locally)
+docker-compose.override.yml
+
+# OS Files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+desktop.ini

@@ -1,0 +1,79 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Admin</p>
+      <h1>Töötajad</h1>
+      <p class="muted">Halda kasutajaid, rolle ja kommentaare.</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="openCreate()">
+      <mat-icon>person_add</mat-icon>
+      Lisa töötaja
+    </button>
+  </div>
+
+  <mat-card class="card">
+    <div class="card-toolbar">
+      <mat-form-field appearance="outline">
+        <mat-label>Otsi nime või emaili</mat-label>
+        <input matInput [formControl]="searchControl" placeholder="nt. Mari" />
+      </mat-form-field>
+      <button mat-stroked-button (click)="refresh()">
+        <mat-icon>refresh</mat-icon>
+        Värskenda
+      </button>
+    </div>
+
+    <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+    <div class="state" *ngIf="error">{{ error }}</div>
+    <div class="state" *ngIf="!loading && !error && employees.length === 0">
+      Nimekiri on tühi. Lisa esimene töötaja.
+    </div>
+
+    <table mat-table [dataSource]="employees" class="employee-table" *ngIf="employees.length">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Nimi</th>
+        <td mat-cell *matCellDef="let employee">
+          <div class="name-block">
+            <span>{{ employee.firstName }} {{ employee.lastName }}</span>
+            <small>{{ employee.id }}</small>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let employee">{{ employee.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef>Roll</th>
+        <td mat-cell *matCellDef="let employee">
+          <mat-chip [color]="employee.role === 'ADMIN' ? 'primary' : 'accent'" selected>
+            {{ employee.role === 'ADMIN' ? 'Admin' : 'Basic' }}
+          </mat-chip>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="comment">
+        <th mat-header-cell *matHeaderCellDef>Kommentaar</th>
+        <td mat-cell *matCellDef="let employee">{{ employee.comment || '-' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Tegevused</th>
+        <td mat-cell *matCellDef="let employee">
+          <button mat-icon-button (click)="openEdit(employee)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteEmployee(employee)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </mat-card>
+</section>
