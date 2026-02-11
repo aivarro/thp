@@ -267,11 +267,3 @@ thp/
 ## License
 
 MIT
-
-## Support & Contact
-
-For issues, questions, or suggestions, please:
-
-- Open an issue in the repository
-- Contact the development team
-- Check existing documentation in `/docs` (if applicable)
